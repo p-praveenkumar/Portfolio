@@ -5,13 +5,40 @@ import { Textarea } from "@/components/ui/textarea";
 import { Github, Linkedin, Mail, Phone, Download, Code2, Database, Globe, Server } from "lucide-react";
 import { toast } from "sonner";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import emailjs from "emailjs-com";
+import React, { useState } from "react";
 
 const Index = () => {
-  const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    toast.success("Message sent! I'll get back to you soon.");
-    (e.target as HTMLFormElement).reset();
-  };
+  const [name, setName] = useState("");
+const [email, setEmail] = useState("");
+const [message, setMessage] = useState("");
+
+ const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+
+  emailjs
+    .send(
+      "service_2ghomp6",   // 🔹 replace with your actual SERVICE ID
+      "template_pjrbi2o",  // 🔹 replace with your TEMPLATE ID
+      {
+        name,
+        email,
+        message,
+      },
+      "MXgc3jSrl0iTwM9yc"     // 🔹 replace with your PUBLIC KEY
+    )
+    .then(() => {
+      toast.success("Message sent successfully!");
+      setName("");
+      setEmail("");
+      setMessage("");
+    })
+    .catch((error) => {
+      toast.error("Failed to send message. Try again later.");
+      console.error("EmailJS Error:", error);
+    });
+};
+
 
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -203,7 +230,7 @@ const Index = () => {
               title="E-Commerce Platform"
               description="A full-stack e-commerce application built with Java, Servlets, and JDBC. Features include user authentication, product management, and shopping cart functionality."
               tech={["Java", "Servlets", "JDBC", "SQL", "HTML/CSS"]}
-              githubUrl="#"
+              githubUrl="https://github.com/p-praveenkumar/UnityBankProject"
               liveUrl="#"
             />
            
@@ -252,6 +279,8 @@ const Index = () => {
                 <div>
                   <Input 
                     placeholder="Your Name" 
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     required 
                     className="bg-background border-border"
                   />
@@ -260,6 +289,8 @@ const Index = () => {
                   <Input 
                     type="email" 
                     placeholder="Your Email" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     required 
                     className="bg-background border-border"
                   />
@@ -267,6 +298,8 @@ const Index = () => {
                 <div>
                   <Textarea 
                     placeholder="Your Message" 
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     required 
                     rows={5}
                     className="bg-background border-border"
@@ -332,12 +365,12 @@ const ProjectCard = ({
             GitHub
           </a>
         </Button>
-        <Button size="sm" asChild className="bg-primary hover:bg-primary/90">
+        {/* <Button size="sm" asChild className="bg-primary hover:bg-primary/90">
           <a href={liveUrl} target="_blank" rel="noopener noreferrer">
             <Globe className="mr-2 h-4 w-4" />
             Live Demo
           </a>
-        </Button>
+        </Button> */}
       </div>
     </div>
   </Card>
